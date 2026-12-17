@@ -1,0 +1,108 @@
+name: Model data error
+description: A wrong or missing value in a feeder model (impedance, rating, load, phasing, voltage, coordinates, ...)
+title: "[Data] <feeder ID>: "
+labels: ["type: data-error", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a data problem in a [Grid Kitchen](https://gridkitchen.pnnl.gov/) feeder model.
+        Specific element IDs and an expected value with a source help us fix the problem quickly.
+
+  - type: input
+    id: feeder-id
+    attributes:
+      label: Feeder ID(s)
+      description: As shown on the portal. Separate multiple feeders with commas.
+      placeholder: "WA-AA-01 or CA-001"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: model-format
+    attributes:
+      label: Model format
+      description: Which file(s) show the problem?
+      multiple: true
+      options:
+        - CIM JSON-LD
+        - CIM XML
+        - .cimtbl
+        - Exported OpenDSS
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: published-date
+    attributes:
+      label: Model published date
+      description: The "published" date shown on the portal for the model you downloaded.
+      placeholder: "2026-12-12"
+
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 of the downloaded file
+      description: Optional. Tells us exactly which copy of the model you used.
+
+  - type: dropdown
+    id: element-type
+    attributes:
+      label: Element type
+      options:
+        - Line / cable
+        - Transformer
+        - Load
+        - Capacitor
+        - Regulator
+        - Switch / breaker / fuse / recloser
+        - Bus / node
+        - Coordinates / geography
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: element-ids
+    attributes:
+      label: Affected element(s)
+      description: The mRID(s) and/or name(s) of the affected elements. One per line.
+      placeholder: |
+        mRID: _3F2504E0-4F89-11D3-9A0C-0305E82C3301
+        name: xfmr_1234
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-vs-expected
+    attributes:
+      label: Current value vs expected value
+      description: What the model contains, and what you think it should be. Include units.
+      placeholder: |
+        Current:  r1 = 0.0 ohm/km
+        Expected: r1 ≈ 0.306 ohm/km (336 kcmil ACSR)
+    validations:
+      required: true
+
+  - type: textarea
+    id: justification
+    attributes:
+      label: Source / justification for the expected value
+      description: Datasheet, standard, comparison with similar elements, engineering judgment, etc.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context / attachments
+      description: Screenshots, plots, scripts, or small excerpts of the model file. Drag files here to attach them.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched existing issues for this feeder.
+          required: true
+        - label: This report contains no confidential utility data.
+          required: true

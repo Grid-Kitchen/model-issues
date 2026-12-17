@@ -1,0 +1,52 @@
+# Repository labels, synced by .github/workflows/sync-labels.yml.
+# Edit this file to add or change labels. Labels missing from this file are not deleted.
+
+# --- Issue type (applied by the issue forms) ---
+- name: "type: data-error"
+  color: "d73a4a"
+  description: "Wrong or missing values in a model"
+- name: "type: topology"
+  color: "e99695"
+  description: "Connectivity, switching, or phasing problem"
+- name: "type: simulation"
+  color: "f9d0c4"
+  description: "Model fails to load, convert, or solve"
+- name: "type: portal"
+  color: "c5def5"
+  description: "Download, checksum, or portal metadata problem"
+
+# --- Status ---
+- name: "status: triage"
+  color: "fbca04"
+  description: "New report awaiting maintainer review"
+- name: "status: needs-info"
+  color: "fef2c0"
+  description: "More information is needed from the reporter"
+- name: "status: confirmed"
+  color: "0e8a16"
+  description: "Issue reproduced; fix planned"
+- name: "status: fixed"
+  color: "1d76db"
+  description: "Fixed in a newly published model"
+- name: "status: wont-fix"
+  color: "ffffff"
+  description: "Will not be changed (see comment for reason)"
+- name: "status: duplicate"
+  color: "cfd3d7"
+  description: "Already reported in another issue"
+
+# --- Model source ---
+- name: "source: PNNL"
+  color: "5319e7"
+  description: "PNNL feeder ({state}-{substation}-{feeder}, e.g. WA-AA-01)"
+- name: "source: NLR"
+  color: "bfd4f2"
+  description: "NLR feeder ({state}-{feeder}, e.g. CA-001)"
+
+# --- General ---
+- name: "question"
+  color: "d876e3"
+  description: "Question about a model rather than an error"
+- name: "good first issue"
+  color: "7057ff"
+  description: "Good for newcomers"

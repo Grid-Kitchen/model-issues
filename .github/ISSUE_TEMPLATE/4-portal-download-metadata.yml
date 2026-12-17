@@ -1,0 +1,90 @@
+name: Portal / download / metadata issue
+description: Checksum mismatch, broken download, or portal metadata that doesn't match the model file
+title: "[Portal] <feeder ID>: "
+labels: ["type: portal", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for problems with downloading models from the [Grid Kitchen portal](https://gridkitchen.pnnl.gov/), or with the information shown about them.
+
+  - type: input
+    id: feeder-id
+    attributes:
+      label: Feeder ID(s)
+      description: As shown on the portal. Separate multiple feeders with commas.
+      placeholder: "WA-AA-01 or CA-001"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: model-format
+    attributes:
+      label: Model format
+      description: Which download(s) are affected?
+      multiple: true
+      options:
+        - CIM JSON-LD
+        - CIM XML
+        - .cimtbl
+        - Exported OpenDSS
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: published-date
+    attributes:
+      label: Model published date
+      description: The "published" date shown on the portal.
+      placeholder: "2026-12-12"
+
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 of the downloaded file
+      description: Required for checksum mismatches. Please also give the checksum the portal shows in the description below.
+
+  - type: dropdown
+    id: issue-kind
+    attributes:
+      label: Kind of issue
+      options:
+        - Checksum mismatch
+        - Broken or incomplete download
+        - Listing metadata doesn't match the file (node count, customer count, voltage, load, ...)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: portal-url
+    attributes:
+      label: Portal URL
+      description: A link to the page where you saw the problem.
+      placeholder: "https://gridkitchen.pnnl.gov/models/..."
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What the portal shows vs what you got
+      placeholder: |
+        Portal lists 1,234 customers; the CIM XML contains 1,180 EnergyConsumers.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context / attachments
+      description: Browser, screenshots, and download method (browser, curl, script). Drag files here to attach them.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched existing issues for this feeder.
+          required: true
+        - label: This report contains no confidential utility data.
+          required: true

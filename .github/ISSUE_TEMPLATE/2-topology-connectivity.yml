@@ -1,0 +1,100 @@
+name: Topology / connectivity issue
+description: Islands, unexpected loops, wrong switch states, phasing mismatches, or feeder-boundary problems
+title: "[Topology] <feeder ID>: "
+labels: ["type: topology", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when the network structure of a [Grid Kitchen](https://gridkitchen.pnnl.gov/) feeder looks wrong.
+        If the model does not load or solve at all, use **Conversion / simulation failure** instead.
+
+  - type: input
+    id: feeder-id
+    attributes:
+      label: Feeder ID(s)
+      description: As shown on the portal. Separate multiple feeders with commas.
+      placeholder: "WA-AA-01 or CA-001"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: model-format
+    attributes:
+      label: Model format
+      description: Which file(s) show the problem?
+      multiple: true
+      options:
+        - CIM JSON-LD
+        - CIM XML
+        - .cimtbl
+        - Exported OpenDSS
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: published-date
+    attributes:
+      label: Model published date
+      description: The "published" date shown on the portal for the model you downloaded.
+      placeholder: "2026-12-12"
+
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 of the downloaded file
+      description: Optional. Tells us exactly which copy of the model you used.
+
+  - type: dropdown
+    id: issue-kind
+    attributes:
+      label: Kind of topology issue
+      options:
+        - Island / disconnected section
+        - Unexpected loop / mesh
+        - Wrong normal switch state
+        - Phasing mismatch between connected elements
+        - Multi-feeder / substation boundary problem
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is wrong with the connectivity?
+    validations:
+      required: true
+
+  - type: textarea
+    id: element-ids
+    attributes:
+      label: Affected node / element IDs
+      description: The mRID(s) or name(s) of buses, connectivity nodes, or elements involved. One per line.
+    validations:
+      required: true
+
+  - type: textarea
+    id: how-found
+    attributes:
+      label: How was this found?
+      description: For example, a graph traversal script, an OpenDSS `Show Isolated` report, or visual inspection. Include code if you have it.
+      render: python
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context / attachments
+      description: Screenshots, maps, plots, or scripts. Drag files here to attach them.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched existing issues for this feeder.
+          required: true
+        - label: This report contains no confidential utility data.
+          required: true

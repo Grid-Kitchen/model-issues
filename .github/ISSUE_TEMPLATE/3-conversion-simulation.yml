@@ -1,0 +1,101 @@
+name: Conversion / simulation failure
+description: The model fails to load, convert, or solve (for example, it does not converge after export to OpenDSS)
+title: "[Simulation] <feeder ID>: "
+labels: ["type: simulation", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a [Grid Kitchen](https://gridkitchen.pnnl.gov/) model fails to parse, convert, or solve.
+        A minimal script that reproduces the failure is the most useful thing you can include.
+
+  - type: input
+    id: feeder-id
+    attributes:
+      label: Feeder ID(s)
+      description: As shown on the portal. Separate multiple feeders with commas.
+      placeholder: "WA-AA-01 or CA-001"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: model-format
+    attributes:
+      label: Model format
+      description: Which file(s) did you start from?
+      multiple: true
+      options:
+        - CIM JSON-LD
+        - CIM XML
+        - .cimtbl
+        - Exported OpenDSS
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: published-date
+    attributes:
+      label: Model published date
+      description: The "published" date shown on the portal for the model you downloaded.
+      placeholder: "2026-12-12"
+
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 of the downloaded file
+      description: Optional. Tells us exactly which copy of the model you used.
+
+  - type: textarea
+    id: tools
+    attributes:
+      label: Tools and versions
+      description: The simulator, converter or notebook, Python version, and OS.
+      placeholder: |
+        OpenDSSDirect.py 0.9.x / OpenDSS 10.x
+        Grid Kitchen export notebook (commit or date)
+        Python 3.12, Windows 11
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The minimal code or commands that trigger the failure.
+      render: python
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message / log output
+      description: Paste the full traceback or solver output. This field is automatically formatted as code.
+      render: shell
+
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs actual behavior
+      placeholder: |
+        Expected: power flow converges in snapshot mode.
+        Actual: "Solution did not converge" after 100 iterations.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context / attachments
+      description: Anything else that helps, such as elements you suspect or workarounds you tried. Drag files here to attach them.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched existing issues for this feeder.
+          required: true
+        - label: This report contains no confidential utility data.
+          required: true
